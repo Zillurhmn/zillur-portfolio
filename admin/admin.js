@@ -1,5 +1,9 @@
 const $ = (s, c = document) => c.querySelector(s);
-const API = { "X-Admin": "1" };
+const hdr = (extra = {}) => {
+  const t = sessionStorage.getItem("adm_token");
+  return { "X-Admin": "1", ...(t ? { Authorization: "Bearer " + t } : {}), ...extra };
+};
+const localPreviews = {}; // freshly uploaded images, shown before the live site has redeployed
 
 function h(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -141,19 +145,22 @@ function build(node, parent, key) {
       const refresh = () => {
         const v = parent[key];
         prev.style.display = v ? "" : "none";
-        if (v) prev.src = "/" + String(v).replace(/^\//, "") + "?t=" + Date.now();
+        if (v) prev.src = localPreviews[v] || "/" + String(v).replace(/^\//, "") + "?t=" + Date.now();
         txt.value = v || "";
       };
       txt.oninput = () => { parent[key] = txt.value; markDirty(); };
       txt.onchange = refresh;
       file.onchange = async () => {
-        const f = file.files[0];
-        if (!f) return;
+        const picked = file.files[0];
+        if (!picked) return;
         try {
-          const r = await fetch("/api/upload?name=" + encodeURIComponent(f.name), { method: "POST", headers: API, body: f });
+          const f = await prepareImage(picked);
+          const r = await fetch("/api/upload?name=" + encodeURIComponent(f.name), { method: "POST", headers: hdr({ "Content-Type": "application/octet-stream" }), body: f.blob });
+          if (r.status === 401) { sessionStorage.removeItem("adm_token"); throw new Error("Session expired — reload and log in again"); }
           const j = await r.json();
           if (!r.ok) throw new Error(j.error || r.status);
-          set(j.path); refresh(); toast("Image uploaded");
+          localPreviews[j.path] = URL.createObjectURL(f.blob);
+          set(j.path); refresh(); toast(isLive ? "Image uploaded — live in ~1 min" : "Image uploaded");
         } catch (e) { toast("Upload failed: " + e.message, true); }
         file.value = "";
       };
@@ -217,12 +224,14 @@ function mount() {
 
 async function save() {
   try {
-    const r = await fetch("/api/content", { method: "POST", headers: { ...API, "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const r = await fetch("/api/content", { method: "POST", headers: hdr({ "Content-Type": "application/json" }), body: JSON.stringify(data) });
+    if (r.status === 401) { sessionStorage.removeItem("adm_token"); throw new Error("Session expired — reload and log in again"); }
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || r.status);
+    isLive = j.mode === "github";
     dirty = false;
     const s = $("#state"); s.textContent = "Saved ✓"; s.classList.remove("dirty");
-    toast("Saved");
+    toast(isLive ? "Saved — the live site updates in about a minute" : "Saved");
     try { $("#preview").contentWindow.location.reload(); } catch {}
   } catch (e) { toast("Save failed: " + e.message, true); }
 }
@@ -232,18 +241,69 @@ $("#togglePreview").onclick = () => $("#layout").classList.toggle("show-preview"
 document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
+let isLive = false;
+
+/* Shrink big photos in the browser (keeps uploads small and fast). GIFs are left untouched. */
+async function prepareImage(file) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return { blob: file, name: file.name };
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const type = file.type === "image/jpeg" ? "image/jpeg" : "image/webp";
+    const blob = await new Promise((res) => c.toBlob(res, type, 0.88));
+    if (!blob || blob.size >= file.size && scale === 1) return { blob: file, name: file.name };
+    const ext = { "image/jpeg": ".jpg", "image/webp": ".webp", "image/png": ".png" }[blob.type] || ".png";
+    return { blob, name: file.name.replace(/\.[^.]+$/, "") + ext };
+  } catch { return { blob: file, name: file.name }; }
+}
+
+function askLogin(message = "") {
+  return new Promise((resolve) => {
+    const err = h("p", { class: "login-err" }, message);
+    const pw = h("input", { type: "password", placeholder: "Admin password", autocomplete: "current-password", autofocus: true });
+    const form = h("form", { class: "login-box" },
+      h("h2", {}, "Admin login"), pw, err,
+      h("button", { class: "btn primary", type: "submit" }, "Log in"));
+    const overlay = h("div", { class: "login" }, form);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      try {
+        const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw.value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { err.textContent = j.error || "Login failed"; pw.select(); return; }
+        sessionStorage.setItem("adm_token", j.token);
+        overlay.remove(); resolve();
+      } catch { err.textContent = "Could not reach the server"; }
+    };
+    document.body.append(overlay);
+    pw.focus();
+  });
+}
+
+async function loadContent() {
+  const r = await fetch("/api/content", { cache: "no-store", headers: hdr() });
+  if (r.status === 401) { sessionStorage.removeItem("adm_token"); await askLogin(); return loadContent(); }
+  const ct = r.headers.get("content-type") || "";
+  if (!ct.includes("json")) throw new Error("This host has no admin backend. Run python3 server.py locally, or deploy on Vercel with the api/ folder.");
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "Error " + r.status);
+  isLive = !!sessionStorage.getItem("adm_token");
+  return r.json();
+}
+
+$("#logout").onclick = () => { sessionStorage.removeItem("adm_token"); location.reload(); };
+
 (async () => {
   try {
-    const r = await fetch("/api/content", { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    data = await r.json();
+    data = await loadContent();
     mount();
+    $("#logout").hidden = !sessionStorage.getItem("adm_token");
     if (innerWidth > 1200) $("#layout").classList.add("show-preview");
-  } catch {
-    $("#layout").replaceChildren(h("div", { class: "fatal" },
-      h("h2", {}, "Admin only works on your own computer"),
-      h("p", {}, "In Terminal, go to the project folder and run: "), h("code", {}, "python3 server.py"),
-      h("p", {}, "Then open http://localhost:8000/admin/")));
+  } catch (e) {
+    $("#layout").replaceChildren(h("div", { class: "fatal" }, h("h2", {}, "Admin can't start"), h("p", {}, e.message)));
     $("#save").disabled = true;
   }
 })();

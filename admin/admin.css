@@ -51,3 +51,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .toast.err { background: var(--danger); color: #fff; }
 .fatal { padding: 3rem; max-width: 560px; }
 @media (max-width: 900px) { .layout, .layout.show-preview { grid-template-columns: 1fr; } .side { display: none; } .preview, .layout.show-preview .preview { display: none; } #togglePreview { display: none; } }
+
+.login { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10,10,12,.96); }
+.login-box { width: min(360px, 90vw); display: grid; gap: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; }
+.login-box h2 { font-size: 1.2rem; }
+.login-err { color: var(--danger); font-size: .85rem; min-height: 1.2em; }

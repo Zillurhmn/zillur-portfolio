@@ -1,25 +1,22 @@
 # Md. Zillur Rahman — Portfolio
 
-Static portfolio site. All text lives in `content.json`; the site renders from it.
+Static site + admin panel. All text lives in `content.json`.
 
-## Run locally (with admin panel)
+## Local
 
 ```bash
 python3 server.py
 ```
+Site: http://localhost:8000 · Admin: http://localhost:8000/admin/ (no login, your computer only)
 
-- Site:  http://localhost:8000
-- Admin: http://localhost:8000/admin/  (edit text, projects, skills, photos → **Save**)
+## Live (Vercel)
 
-No packages needed, only Python 3. The server listens on your computer only.
-Every save keeps a backup in `.backups/` (not committed).
+1. Push this repo to GitHub, import it in Vercel (Framework: **Other**, no build).
+2. Vercel → Settings → Environment Variables:
+   - `ADMIN_PASSWORD` — 10+ characters, long and unique
+   - `GITHUB_TOKEN` — fine-grained token, only this repo, **Contents: Read and write**
+   - `GITHUB_BRANCH` — `main` (optional)
+3. Redeploy. Then open `https://<your-site>/admin/`, log in, edit, **Save**.
+   Save commits `content.json` to GitHub and Vercel redeploys (~1 min).
 
-## Publish
-
-```bash
-git add .
-git commit -m "Update content"
-git push
-```
-
-Hosted on GitHub Pages the site is read-only; the admin panel only works locally.
+Admin API: `api/login.js`, `api/content.js`, `api/upload.js` (helpers in `lib/`).
