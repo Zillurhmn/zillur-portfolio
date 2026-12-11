@@ -122,6 +122,13 @@ function render(c) {
   mail.innerHTML = (ct.headingLines || []).map(esc).join("<br />") + `<span class="arrow" aria-hidden="true">↗</span>`;
   $("#copyEmail").dataset.email = ct.email || "";
   $("#copyEmail .copy-label").textContent = ct.email || "";
+  const wa = $("#waLink");
+  const waDigits = String(ct.whatsapp || "").replace(/\D/g, "");
+  if (waDigits) {
+    wa.href = `https://wa.me/${waDigits}`;
+    wa.querySelector(".wa-label").textContent = ct.whatsapp;
+    wa.hidden = false;
+  } else { wa.hidden = true; }
   $("#socials").innerHTML = (ct.socials || []).map((s) =>
     `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join("");
 
