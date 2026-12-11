@@ -225,3 +225,7 @@ main, .footer, .header { position: relative; z-index: 1; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) contrast(1.05); transition: filter .4s; }
 .portrait:hover img { filter: none; }
 .project-role { color: var(--accent) !important; font-size: .8rem !important; margin-top: .5rem; }
+
+/* Skill groups */
+.skill-group { margin-bottom: 1.4rem; }
+.skill-group h4 { font-family: var(--font-display); font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .7rem; }
