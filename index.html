@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md. Zillur Rahman — UI/UX Designer &amp; Project Manager</title>
-  <meta name="description" content="Md. Zillur Rahman — UI/UX Designer &amp; Project Manager from Dhaka, designing user-centered web, mobile, ERP and SaaS products." />
+  <title>Portfolio</title>
+  <meta name="description" content="" />
   <meta name="theme-color" content="#0a0a0c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +16,9 @@
   <div class="cursor" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- ===== Header ===== -->
   <header class="header" id="header">
     <nav class="nav container" aria-label="Main">
-      <a href="#top" class="logo" aria-label="Home">ZR<span>.</span></a>
+      <a href="#top" class="logo" id="logo" aria-label="Home"></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -34,19 +33,11 @@
   </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
     <section class="hero container" id="top">
-      <p class="hero-status reveal"><span class="dot"></span> Available for new projects</p>
-      <h1 class="hero-title">
-        <span class="line reveal">Designing calm,</span>
-        <span class="line reveal">human <em>experiences</em></span>
-        <span class="line reveal">for the web<span class="accent">.</span></span>
-      </h1>
+      <p class="hero-status reveal" id="heroStatus" hidden></p>
+      <h1 class="hero-title" id="heroTitle"></h1>
       <div class="hero-bottom reveal">
-        <p class="hero-intro">
-          I'm <strong>Md. Zillur Rahman</strong>, a UI/UX Designer &amp; Project Manager from Dhaka.
-          I turn complex business workflows into simple, usable interfaces.
-        </p>
+        <p class="hero-intro" id="heroIntro"></p>
         <div class="hero-actions">
           <a href="#work" class="btn btn-primary">View my work <span aria-hidden="true">→</span></a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -55,239 +46,55 @@
       <a href="#about" class="scroll-hint" aria-label="Scroll to about"><span></span></a>
     </section>
 
-    <!-- ===== Marquee ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>UI Design</span><span>✦</span><span>UX Research</span><span>✦</span><span>Prototyping</span><span>✦</span>
-        <span>Design Systems</span><span>✦</span><span>Wireframing</span><span>✦</span><span>Usability Testing</span><span>✦</span>
-        <span>UI Design</span><span>✦</span><span>UX Research</span><span>✦</span><span>Prototyping</span><span>✦</span>
-        <span>Design Systems</span><span>✦</span><span>Wireframing</span><span>✦</span><span>Usability Testing</span><span>✦</span>
-      </div>
-    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-    <!-- ===== About ===== -->
     <section class="section container" id="about">
-      <div class="section-head reveal">
-        <span class="section-num">01</span>
-        <h2 class="section-title">About</h2>
-      </div>
+      <div class="section-head reveal"><span class="section-num">01</span><h2 class="section-title">About</h2></div>
       <div class="about-grid">
-        <div class="about-text reveal">
-          <p class="lead">
-            I believe good design is <em>invisible</em>. It just works, feels natural, and gets out of the way.
-          </p>
-          <p>
-            I'm a UI/UX Designer with 2+ years of experience designing user-centered web, mobile, ERP and SaaS
-            applications. My work covers user research, wireframing, prototyping, design systems and responsive
-            interface design.
-          </p>
-          <p>
-            I also manage projects: requirement analysis, Jira-based task management, sprint coordination and
-            collaboration with developers and stakeholders. With a Computer Science &amp; Engineering degree
-            behind me, I speak both design and engineering.
-          </p>
-        </div>
-        <div class="about-side reveal">
-          <figure class="portrait"><img src="assets/zillur.jpg" alt="Portrait of Md. Zillur Rahman" width="484" height="602" loading="lazy" /></figure>
-          <div class="stats">
-            <div class="stat"><span class="stat-num" data-count="2">0</span><span class="stat-plus">+</span><p>Years of experience</p></div>
-            <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-plus">+</span><p>Featured products</p></div>
-            <div class="stat"><span class="stat-num" data-count="2">0</span><span class="stat-plus"></span><p>Roles: Design &amp; PM</p></div>
-          </div>
-          <div class="skills">
-            <h3>Toolkit</h3>
-            <div class="skill-group">
-              <h4>Design</h4>
-              <ul class="tags">
-                <li>User Research</li><li>Wireframing &amp; Prototyping</li><li>UI &amp; Interaction Design</li><li>Design Systems</li>
-                <li>Information Architecture</li><li>Responsive Web &amp; Mobile</li><li>Dashboard &amp; ERP Interfaces</li><li>UX Audit</li>
-              </ul>
-            </div>
-            <div class="skill-group">
-              <h4>Management</h4>
-              <ul class="tags">
-                <li>Project Planning</li><li>Requirement Analysis</li><li>Jira</li><li>Sprint Planning</li>
-                <li>Task Tracking</li><li>Client Communication</li><li>Documentation &amp; Reporting</li>
-              </ul>
-            </div>
-            <div class="skill-group">
-              <h4>Tools &amp; Technical</h4>
-              <ul class="tags">
-                <li>Figma</li><li>FigJam</li><li>Photoshop</li><li>Illustrator</li><li>HTML / CSS</li><li>Troubleshooting</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <div class="about-text reveal" id="aboutText"></div>
+        <div class="about-side reveal" id="aboutSide"></div>
       </div>
     </section>
 
-    <!-- ===== Work ===== -->
     <section class="section container" id="work">
-      <div class="section-head reveal">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Selected work</h2>
-      </div>
-
-      <div class="filters reveal" role="group" aria-label="Filter projects">
-        <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter" data-filter="web" aria-pressed="false">Web</button>
-        <button class="filter" data-filter="dashboard" aria-pressed="false">Dashboard</button>
-      </div>
-
-      <div class="projects">
-        <article class="project reveal" data-category="dashboard">
-          <div class="project-card">
-            <div class="project-media" style="--hue: 150">
-              <div class="mock mock-dash"><span></span><span></span><span></span><span></span></div>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>EduPilot — Smart School Management</h3>
-                <p>Academic and administrative platform focused on clear workflows and usability.</p>
-                <p class="project-role">UI/UX Designer &amp; Project Manager</p>
-              </div>
-              <ul class="project-tags"><li>Dashboard</li><li>Workflows</li></ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-category="web">
-          <div class="project-card">
-            <div class="project-media" style="--hue: 260">
-              <div class="mock mock-web"><span></span><span></span><span></span></div>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Cross-Border E-commerce Platform</h3>
-                <p>API-based platform for product integration, synchronization and management.</p>
-                <p class="project-role">UI/UX Designer</p>
-              </div>
-              <ul class="project-tags"><li>Web</li><li>E-commerce</li></ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-category="dashboard">
-          <div class="project-card">
-            <div class="project-media" style="--hue: 20">
-              <div class="mock mock-dash"><span></span><span></span><span></span><span></span></div>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Enterprise Resource Planning (ERP)</h3>
-                <p>Business management interfaces, dashboards and operational workflows.</p>
-                <p class="project-role">UI/UX Designer</p>
-              </div>
-              <ul class="project-tags"><li>Dashboard</li><li>ERP</li></ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-category="web">
-          <div class="project-card">
-            <div class="project-media" style="--hue: 200">
-              <div class="mock mock-web"><span></span><span></span><span></span></div>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Restaurant Business Ecosystem (RBES)</h3>
-                <p>Integrated digital solution supporting restaurant business operations and workflows.</p>
-                <p class="project-role">UI/UX Designer</p>
-              </div>
-              <ul class="project-tags"><li>Web</li><li>Operations</li></ul>
-            </div>
-          </div>
-        </article>
-      </div>
+      <div class="section-head reveal"><span class="section-num">02</span><h2 class="section-title">Selected work</h2></div>
+      <div class="filters reveal" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="projects" id="projects"></div>
     </section>
 
-    <!-- ===== Process ===== -->
     <section class="section container" id="process">
-      <div class="section-head reveal">
-        <span class="section-num">03</span>
-        <h2 class="section-title">How I work</h2>
-      </div>
-      <ol class="process">
-        <li class="step reveal">
-          <span class="step-num">/01</span>
-          <h3>Discover</h3>
-          <p>Understand users, goals, and constraints through research and conversations.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">/02</span>
-          <h3>Define</h3>
-          <p>Map journeys, find the real problem, and set clear success metrics.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">/03</span>
-          <h3>Design</h3>
-          <p>Wireframes to high-fidelity UI, built on a consistent design system.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">/04</span>
-          <h3>Deliver</h3>
-          <p>Test, iterate, and hand off clean specs that developers love.</p>
-        </li>
-      </ol>
+      <div class="section-head reveal"><span class="section-num">03</span><h2 class="section-title">How I work</h2></div>
+      <ol class="process" id="processList"></ol>
     </section>
 
-    <!-- ===== Experience ===== -->
     <section class="section container" id="experience">
-      <div class="section-head reveal">
-        <span class="section-num">04</span>
-        <h2 class="section-title">Experience</h2>
-      </div>
-      <ul class="timeline">
-        <li class="job reveal">
-          <span class="job-date">Nov 2024 — May 2026</span>
-          <div><h3>UI/UX Designer &amp; Project Manager</h3><p class="job-company">B2GSOFT</p></div>
-          <p class="job-desc">Designed interfaces, wireframes and prototypes for web and enterprise apps, turned business requirements into responsive UI, and ran Jira planning and sprints with developers and stakeholders.</p>
-        </li>
-        <li class="job reveal">
-          <span class="job-date">Aug — Oct 2024</span>
-          <div><h3>UI/UX Designer</h3><p class="job-company">Softmax Online School</p></div>
-          <p class="job-desc">Designed user-friendly interfaces, wireframes, interactive prototypes and responsive layouts for digital education platforms.</p>
-        </li>
-        <li class="job reveal">
-          <span class="job-date">Aug 2023 — Aug 2024</span>
-          <div><h3>Lab Instructor, Dept. of CSE</h3><p class="job-company">City University</p></div>
-          <p class="job-desc">Supported students in practical CS and IT work, managed lab operations, OS installations and equipment maintenance.</p>
-        </li>
-        <li class="job reveal">
-          <span class="job-date">2018 — 2023</span>
-          <div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p class="job-company">City University</p></div>
-          <p class="job-desc">Also completed the UI/UX Design Guided Program at Ostad Ltd. (Apr — Nov 2023).</p>
-        </li>
-      </ul>
+      <div class="section-head reveal"><span class="section-num">04</span><h2 class="section-title">Experience</h2></div>
+      <ul class="timeline" id="timeline"></ul>
     </section>
 
-    <!-- ===== Contact ===== -->
     <section class="contact container" id="contact">
-      <p class="contact-kicker reveal">Have a project in mind?</p>
+      <p class="contact-kicker reveal" id="contactKicker"></p>
       <h2 class="contact-title reveal">
-        <a href="mailto:zillurhmn@gmail.com" class="contact-mail">Let's work<br />together<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#" class="contact-mail" id="contactMail"></a>
       </h2>
       <div class="contact-row reveal">
-        <button class="copy-email" data-email="zillurhmn@gmail.com">
-          <span class="copy-label">zillurhmn@gmail.com</span>
+        <button class="copy-email" id="copyEmail">
+          <span class="copy-label"></span>
           <span class="copy-hint">Click to copy</span>
         </button>
-        <ul class="socials">
-          <li><a href="https://linkedin.com/in/zillurahman21" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://behance.net/zillurahman21" target="_blank" rel="noopener">Behance</a></li>
-          <li><a href="https://github.com/zillurhmn" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
+        <ul class="socials" id="socials"></ul>
       </div>
     </section>
   </main>
 
   <footer class="footer container">
-    <p>© <span id="year"></span> Md. Zillur Rahman</p>
-    <p>Mirpur, Dhaka · Bangladesh</p>
+    <p id="footLeft"></p>
+    <p id="footNote"></p>
     <a href="#top" class="back-top">Back to top ↑</a>
   </footer>
 
   <div class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to view this portfolio.</p></noscript>
   <script src="script.js"></script>
 </body>
 </html>

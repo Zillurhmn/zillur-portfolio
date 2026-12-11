@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Portfolio Admin</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="bar">
+    <strong>Portfolio Admin</strong>
+    <span id="state" class="state">Loaded</span>
+    <span class="spacer"></span>
+    <button id="togglePreview" class="btn">Preview</button>
+    <a class="btn" href="/" target="_blank" rel="noopener">Open site ↗</a>
+    <button id="save" class="btn primary">Save <kbd>⌘S</kbd></button>
+  </header>
+  <div class="layout" id="layout">
+    <nav class="side" id="side" aria-label="Sections"></nav>
+    <main class="form" id="form"></main>
+    <aside class="preview" id="previewPane"><iframe id="preview" title="Site preview" src="/"></iframe></aside>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
