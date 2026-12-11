@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zillur Rahman — UI/UX Designer</title>
+  <meta name="description" content="Zillur Rahman — UI/UX designer crafting minimal, human-centered digital products." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="logo" aria-label="Home">ZR<span>.</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero container" id="top">
+      <p class="hero-status reveal"><span class="dot"></span> Available for new projects</p>
+      <h1 class="hero-title">
+        <span class="line reveal">Designing calm,</span>
+        <span class="line reveal">human <em>experiences</em></span>
+        <span class="line reveal">for the web<span class="accent">.</span></span>
+      </h1>
+      <div class="hero-bottom reveal">
+        <p class="hero-intro">
+          I'm <strong>Zillur Rahman</strong>, a UI/UX designer from Bangladesh. I turn complex problems
+          into simple, beautiful, and usable interfaces.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">View my work <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll to about"><span></span></a>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>UI Design</span><span>✦</span><span>UX Research</span><span>✦</span><span>Prototyping</span><span>✦</span>
+        <span>Design Systems</span><span>✦</span><span>Wireframing</span><span>✦</span><span>Usability Testing</span><span>✦</span>
+        <span>UI Design</span><span>✦</span><span>UX Research</span><span>✦</span><span>Prototyping</span><span>✦</span>
+        <span>Design Systems</span><span>✦</span><span>Wireframing</span><span>✦</span><span>Usability Testing</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section class="section container" id="about">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="lead">
+            I believe good design is <em>invisible</em>. It just works, feels natural, and gets out of the way.
+          </p>
+          <p>
+            For the past few years I've been helping startups and businesses design websites, mobile apps,
+            and dashboards. My process blends research, empathy, and clean visual craft so every pixel
+            has a purpose.
+          </p>
+          <p>
+            When I'm not designing, you'll find me exploring typography, sketching ideas, or sipping cha
+            while browsing design inspiration.
+          </p>
+        </div>
+        <div class="about-side reveal">
+          <div class="stats">
+            <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-plus">+</span><p>Years of experience</p></div>
+            <div class="stat"><span class="stat-num" data-count="40">0</span><span class="stat-plus">+</span><p>Projects delivered</p></div>
+            <div class="stat"><span class="stat-num" data-count="25">0</span><span class="stat-plus">+</span><p>Happy clients</p></div>
+          </div>
+          <div class="skills">
+            <h3>Toolkit</h3>
+            <ul class="tags">
+              <li>Figma</li><li>FigJam</li><li>Adobe XD</li><li>Illustrator</li><li>Photoshop</li>
+              <li>Framer</li><li>Protopie</li><li>HTML / CSS</li><li>Notion</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Work ===== -->
+    <section class="section container" id="work">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Selected work</h2>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+        <button class="filter" data-filter="dashboard" aria-pressed="false">Dashboard</button>
+      </div>
+
+      <div class="projects">
+        <article class="project reveal" data-category="mobile">
+          <a href="#" class="project-link">
+            <div class="project-media" style="--hue: 150">
+              <div class="mock mock-phone"><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>FinFlow — Banking App</h3>
+                <p>Simplified personal finance for first-time bank users.</p>
+              </div>
+              <ul class="project-tags"><li>Mobile</li><li>UX Research</li></ul>
+            </div>
+          </a>
+        </article>
+
+        <article class="project reveal" data-category="dashboard">
+          <a href="#" class="project-link">
+            <div class="project-media" style="--hue: 260">
+              <div class="mock mock-dash"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Pulse — Analytics Dashboard</h3>
+                <p>Turning messy data into clear, actionable insights.</p>
+              </div>
+              <ul class="project-tags"><li>Dashboard</li><li>Design System</li></ul>
+            </div>
+          </a>
+        </article>
+
+        <article class="project reveal" data-category="web">
+          <a href="#" class="project-link">
+            <div class="project-media" style="--hue: 20">
+              <div class="mock mock-web"><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Nirob — Travel Website</h3>
+                <p>A calm booking experience for exploring Bangladesh.</p>
+              </div>
+              <ul class="project-tags"><li>Web</li><li>UI Design</li></ul>
+            </div>
+          </a>
+        </article>
+
+        <article class="project reveal" data-category="mobile">
+          <a href="#" class="project-link">
+            <div class="project-media" style="--hue: 200">
+              <div class="mock mock-phone"><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Bazar — Grocery App</h3>
+                <p>Faster checkout flow that cut drop-offs by 30%.</p>
+              </div>
+              <ul class="project-tags"><li>Mobile</li><li>Prototyping</li></ul>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Process ===== -->
+    <section class="section container" id="process">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2 class="section-title">How I work</h2>
+      </div>
+      <ol class="process">
+        <li class="step reveal">
+          <span class="step-num">/01</span>
+          <h3>Discover</h3>
+          <p>Understand users, goals, and constraints through research and conversations.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">/02</span>
+          <h3>Define</h3>
+          <p>Map journeys, find the real problem, and set clear success metrics.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">/03</span>
+          <h3>Design</h3>
+          <p>Wireframes to high-fidelity UI, built on a consistent design system.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">/04</span>
+          <h3>Deliver</h3>
+          <p>Test, iterate, and hand off clean specs that developers love.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section container" id="experience">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <ul class="timeline">
+        <li class="job reveal">
+          <span class="job-date">2024 — Present</span>
+          <div><h3>Senior UI/UX Designer</h3><p class="job-company">Company Name</p></div>
+          <p class="job-desc">Leading design for SaaS products and building the company design system.</p>
+        </li>
+        <li class="job reveal">
+          <span class="job-date">2022 — 2024</span>
+          <div><h3>UI/UX Designer</h3><p class="job-company">Agency Name</p></div>
+          <p class="job-desc">Designed web and mobile apps for clients across fintech, health, and e-commerce.</p>
+        </li>
+        <li class="job reveal">
+          <span class="job-date">2021 — 2022</span>
+          <div><h3>Junior Designer</h3><p class="job-company">Startup Name</p></div>
+          <p class="job-desc">Created landing pages, marketing assets, and early product prototypes.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact container" id="contact">
+      <p class="contact-kicker reveal">Have a project in mind?</p>
+      <h2 class="contact-title reveal">
+        <a href="mailto:hello@example.com" class="contact-mail">Let's work<br />together<span class="arrow" aria-hidden="true">↗</span></a>
+      </h2>
+      <div class="contact-row reveal">
+        <button class="copy-email" data-email="hello@example.com">
+          <span class="copy-label">hello@example.com</span>
+          <span class="copy-hint">Click to copy</span>
+        </button>
+        <ul class="socials">
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Dribbble</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://github.com/zillurhmn" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Zillur Rahman</p>
+    <p>Designed &amp; built with care in Bangladesh</p>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
