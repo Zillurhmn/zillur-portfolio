@@ -120,7 +120,7 @@ function render(c) {
   const mail = $("#contactMail");
   mail.href = ct.email ? `mailto:${ct.email}` : "#";
   mail.innerHTML = (ct.headingLines || []).map(esc).join("<br />") + `<span class="arrow" aria-hidden="true">↗</span>`;
-  $("#copyEmail").dataset.email = ct.email || "";
+  $("#copyEmail").href = ct.email ? `mailto:${ct.email}` : "#";
   $("#copyEmail .copy-label").textContent = ct.email || "";
   const wa = $("#waLink");
   const waDigits = String(ct.whatsapp || "").replace(/\D/g, "");
@@ -191,13 +191,6 @@ function init() {
     card.style.setProperty("--mx", `${e.clientX - r.left}px`);
     card.style.setProperty("--my", `${e.clientY - r.top}px`);
   }));
-
-  // copy email
-  $("#copyEmail").addEventListener("click", async (e) => {
-    const email = e.currentTarget.dataset.email;
-    try { await navigator.clipboard.writeText(email); showToast("Email copied ✓"); }
-    catch { showToast(email); }
-  });
 }
 
 /* ---------- boot ---------- */
