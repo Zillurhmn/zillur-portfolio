@@ -89,6 +89,7 @@ const SECTIONS = [
     { key: "kicker", ...T("Small line above heading") },
     { key: "headingLines", type: "list", label: "Big heading lines", item: { type: "text" }, blank: "Line" },
     { key: "email", ...T("Email") },
+    { key: "whatsapp", ...T("WhatsApp number (with country code, e.g. +8801XXXXXXXXX)") },
     { key: "socials", type: "list", label: "Social links", blank: { label: "Site", url: "https://" },
       itemLabel: (s) => s.label || "Link",
       item: { type: "object", fields: [{ key: "label", ...T("Name") }, { key: "url", ...T("URL") }] } },
