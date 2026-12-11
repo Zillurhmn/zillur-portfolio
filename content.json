@@ -6,13 +6,6 @@
     "location": "Mirpur, Dhaka",
     "available": true,
     "statusText": "Available for new projects",
-<<<<<<< HEAD
-    "heroLines": ["Designing calm,", "human *experiences*", "for the web*.*"],
-    "intro": "I'm **Md. Zillur Rahman**, a UI/UX Designer & Project Manager from Dhaka. I turn complex business workflows into simple, usable interfaces.",
-    "photo": "assets/zillur.jpg"
-  },
-  "marquee": ["UI Design", "UX Research", "Prototyping", "Design Systems", "Wireframing", "Project Management"],
-=======
     "heroLines": [
       "Designing calm,",
       "human *experiences*",
@@ -26,10 +19,9 @@
     "UX Research",
     "Prototyping",
     "Design Systems",
-    "Project Management",
-    "Wireframing"
+    "Wireframing",
+    "Project Management"
   ],
->>>>>>> 137cfb2 (Initial portfolio)
   "about": {
     "lead": "I believe good design is *invisible*. It just works, feels natural, and gets out of the way.",
     "paragraphs": [
@@ -38,46 +30,6 @@
     ]
   },
   "stats": [
-<<<<<<< HEAD
-    { "value": 2, "suffix": "+", "label": "Years of experience" },
-    { "value": 4, "suffix": "+", "label": "Featured products" },
-    { "value": 2, "suffix": "", "label": "Roles: Design & PM" }
-  ],
-  "skills": [
-    { "group": "Design", "items": ["User Research", "Wireframing & Prototyping", "UI & Interaction Design", "Design Systems", "Information Architecture", "Responsive Web & Mobile", "Dashboard & ERP Interfaces", "UX Audit"] },
-    { "group": "Management", "items": ["Project Planning", "Requirement Analysis", "Jira", "Sprint Planning", "Task Tracking", "Client Communication", "Documentation & Reporting"] },
-    { "group": "Tools & Technical", "items": ["Figma", "FigJam", "Photoshop", "Illustrator", "HTML / CSS", "Troubleshooting"] }
-  ],
-  "projects": [
-    { "title": "EduPilot — Smart School Management", "description": "Academic and administrative platform focused on clear workflows and usability.", "role": "UI/UX Designer & Project Manager", "category": "dashboard", "tags": ["Dashboard", "Workflows"], "hue": 150, "mock": "dash", "image": "", "link": "" },
-    { "title": "Cross-Border E-commerce Platform", "description": "API-based platform for product integration, synchronization and management.", "role": "UI/UX Designer", "category": "web", "tags": ["Web", "E-commerce"], "hue": 260, "mock": "web", "image": "", "link": "" },
-    { "title": "Enterprise Resource Planning (ERP)", "description": "Business management interfaces, dashboards and operational workflows.", "role": "UI/UX Designer", "category": "dashboard", "tags": ["Dashboard", "ERP"], "hue": 20, "mock": "dash", "image": "", "link": "" },
-    { "title": "Restaurant Business Ecosystem (RBES)", "description": "Integrated digital solution supporting restaurant business operations and workflows.", "role": "UI/UX Designer", "category": "web", "tags": ["Web", "Operations"], "hue": 200, "mock": "web", "image": "", "link": "" }
-  ],
-  "process": [
-    { "title": "Discover", "text": "Understand users, goals, and constraints through research and conversations." },
-    { "title": "Define", "text": "Map journeys, find the real problem, and set clear success metrics." },
-    { "title": "Design", "text": "Wireframes to high-fidelity UI, built on a consistent design system." },
-    { "title": "Deliver", "text": "Test, iterate, and hand off clean specs that developers love." }
-  ],
-  "experience": [
-    { "date": "Nov 2024 — May 2026", "role": "UI/UX Designer & Project Manager", "company": "B2GSOFT", "text": "Designed interfaces, wireframes and prototypes for web and enterprise apps, turned business requirements into responsive UI, and ran Jira planning and sprints with developers and stakeholders." },
-    { "date": "Aug — Oct 2024", "role": "UI/UX Designer", "company": "Softmax Online School", "text": "Designed user-friendly interfaces, wireframes, interactive prototypes and responsive layouts for digital education platforms." },
-    { "date": "Aug 2023 — Aug 2024", "role": "Lab Instructor, Dept. of CSE", "company": "City University", "text": "Supported students in practical CS and IT work, managed lab operations, OS installations and equipment maintenance." },
-    { "date": "2018 — 2023", "role": "B.Sc. in Computer Science & Engineering", "company": "City University", "text": "Also completed the UI/UX Design Guided Program at Ostad Ltd. (Apr — Nov 2023)." }
-  ],
-  "contact": {
-    "kicker": "Have a project in mind?",
-    "headingLines": ["Let's work", "together"],
-    "email": "zillurhmn@gmail.com",
-    "socials": [
-      { "label": "LinkedIn", "url": "https://linkedin.com/in/zillurahman21" },
-      { "label": "Behance", "url": "https://behance.net/zillurahman21" },
-      { "label": "GitHub", "url": "https://github.com/zillurhmn" }
-    ]
-  },
-  "footer": { "note": "Mirpur, Dhaka · Bangladesh" }
-=======
     {
       "value": 2,
       "suffix": "+",
@@ -270,5 +222,4 @@
   "footer": {
     "note": "Mirpur, Dhaka · Bangladesh"
   }
->>>>>>> 137cfb2 (Initial portfolio)
 }
