@@ -140,17 +140,6 @@
       "mock": "web",
       "image": "",
       "link": ""
-    },
-    {
-      "title": "New project",
-      "description": "",
-      "role": "",
-      "category": "web",
-      "tags": [],
-      "hue": 150,
-      "mock": "web",
-      "image": "",
-      "link": ""
     }
   ],
   "process": [
