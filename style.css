@@ -121,12 +121,12 @@ main, .footer, .header { position: relative; z-index: 1; }
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
 .project { transition: opacity .4s, transform .4s var(--ease); }
 .project.hide { display: none; }
-.project-link { display: block; }
+.project-card { display: block; }
 .project-media { --hue: 150; aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; position: relative; display: grid; place-items: center;
   background: radial-gradient(circle at 30% 20%, hsl(var(--hue) 70% 40% / .55), transparent 60%), radial-gradient(circle at 80% 90%, hsl(calc(var(--hue) + 60) 70% 45% / .35), transparent 55%), var(--surface);
   border: 1px solid var(--border); transition: transform .6s var(--ease), border-color .3s; }
-.project-link:hover .project-media { transform: scale(.985); border-color: rgba(255,255,255,.2); }
-.project-link:hover .mock { transform: translateY(-8px) rotate(-1.5deg) scale(1.04); }
+.project-card:hover .project-media { transform: scale(.985); border-color: rgba(255,255,255,.2); }
+.project-card:hover .mock { transform: translateY(-8px) rotate(-1.5deg) scale(1.04); }
 .mock { transition: transform .6s var(--ease); background: rgba(10,10,12,.85); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .mock span { display: block; border-radius: 8px; background: rgba(255,255,255,.1); height: 14px; }
 .mock span:first-child { background: hsl(var(--hue) 80% 62% / .9); height: 30px; }
@@ -219,3 +219,9 @@ main, .footer, .header { position: relative; z-index: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Portrait + project role */
+.portrait { width: 140px; aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.5rem; background: var(--surface); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) contrast(1.05); transition: filter .4s; }
+.portrait:hover img { filter: none; }
+.project-role { color: var(--accent) !important; font-size: .8rem !important; margin-top: .5rem; }
