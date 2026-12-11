@@ -68,9 +68,19 @@ function render(c) {
     ? `<figure class="portrait"><img src="${esc(safeUrl(p.photo))}" alt="Portrait of ${esc(p.name)}" width="484" height="602" loading="lazy" /></figure>` : "";
   const stats = (c.stats || []).map((s) =>
     `<div class="stat"><span class="stat-num" data-count="${Number(s.value) || 0}">0</span><span class="stat-plus">${esc(s.suffix)}</span><p>${esc(s.label)}</p></div>`).join("");
-  const skills = (c.skills || []).map((g) =>
-    `<div class="skill-group"><h4>${esc(g.group)}</h4><ul class="tags">${(g.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
-  $("#aboutSide").innerHTML = `${portrait}<div class="stats">${stats}</div><div class="skills"><h3>Toolkit</h3>${skills}</div>`;
+  $("#aboutSide").innerHTML = `${portrait}<div class="stats">${stats}</div>`;
+
+  const groups = c.skills || [];
+  const total = groups.reduce((n, g) => n + (g.items || []).length, 0);
+  $("#toolkit").innerHTML = groups.length
+    ? `<div class="toolkit-head reveal"><h3>Toolkit</h3><span>${total} skills across ${groups.length} areas</span></div>
+       <div class="toolkit-grid">${groups.map((g, i) => `
+         <article class="tk-card reveal">
+           <div class="tk-top"><span class="tk-num">${String(i + 1).padStart(2, "0")}</span><span class="tk-count">${(g.items || []).length} skills</span></div>
+           <h4>${esc(g.group)}</h4>
+           <ul class="tk-list">${(g.items || []).map((it) => `<li>${esc(it)}</li>`).join("")}</ul>
+         </article>`).join("")}</div>`
+    : "";
 
   // projects + filters
   const projects = c.projects || [];
@@ -166,6 +176,13 @@ function init() {
     });
     const f = btn.dataset.filter;
     projects.forEach((p) => p.classList.toggle("hide", f !== "all" && p.dataset.category !== f));
+  }));
+
+  // toolkit card spotlight
+  $$(".tk-card").forEach((card) => card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
   }));
 
   // copy email

@@ -108,7 +108,6 @@ main, .footer, .header { position: relative; z-index: 1; }
 .stat-num, .stat-plus { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; line-height: 1; }
 .stat-plus { color: var(--accent); }
 .stat p { font-size: .8rem; color: var(--muted); line-height: 1.4; margin-top: .6rem; }
-.skills h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 500; margin-bottom: 1rem; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tags li { font-size: .85rem; padding: .4rem .9rem; border: 1px solid var(--border); border-radius: 999px; transition: border-color .25s, color .25s, transform .25s; }
 .tags li:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
@@ -226,11 +225,32 @@ main, .footer, .header { position: relative; z-index: 1; }
 .portrait:hover img { filter: none; }
 .project-role { color: var(--accent) !important; font-size: .8rem !important; margin-top: .5rem; }
 
-/* Skill groups */
-.skill-group { margin-bottom: 1.4rem; }
-.skill-group h4 { font-family: var(--font-display); font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .7rem; }
 
 /* Project images + hidden status */
 .project-media img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .hero-status[hidden] { display: none; }
 .project-card { color: inherit; }
+
+/* ===== Toolkit ===== */
+.toolkit { margin-top: 5rem; }
+.toolkit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 1.6rem; margin-bottom: 1.5rem; }
+.toolkit-head h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; letter-spacing: -.02em; }
+.toolkit-head span { color: var(--muted); font-size: .9rem; }
+.toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.tk-card { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.5rem 1.7rem; display: flex; flex-direction: column; transition: border-color .3s, transform .4s var(--ease), opacity .8s var(--ease); }
+.tk-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(182,255,92,.11), transparent 65%); }
+.tk-card::after { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); transform: scaleX(.15); transform-origin: left; transition: transform .5s var(--ease); }
+.tk-card:hover { border-color: rgba(182,255,92,.35); }
+.tk-card:hover::before { opacity: 1; }
+.tk-card:hover::after { transform: scaleX(1); }
+.tk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.2rem; position: relative; }
+.tk-num { font-family: var(--font-display); color: var(--accent); font-size: .9rem; }
+.tk-count { font-size: .72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: .15rem .65rem; }
+.tk-card h4 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -.01em; margin-bottom: 1.2rem; position: relative; }
+.tk-list { display: flex; flex-wrap: wrap; gap: .5rem; position: relative; }
+.tk-list li { display: inline-flex; align-items: center; gap: .5rem; font-size: .84rem; padding: .38rem .8rem; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--border); color: #d5d5dd; transition: border-color .25s, color .25s, background .25s; }
+.tk-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .5; transition: opacity .25s, box-shadow .25s; }
+.tk-list li:hover { border-color: var(--accent); color: #fff; background: rgba(182,255,92,.08); }
+.tk-list li:hover::before { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+@media (max-width: 960px) { .toolkit-grid { grid-template-columns: 1fr; } .toolkit { margin-top: 3.5rem; } .tk-top { margin-bottom: 1.4rem; } }
