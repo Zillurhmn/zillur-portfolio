@@ -7,7 +7,7 @@ const MAX = 4 * 1024 * 1024; // Vercel request limit is ~4.5 MB
 module.exports = async (req, res) => {
   try {
     if (req.method !== "POST") return send(res, 405, { error: "POST only" });
-    if (!requireAuth(req, res)) return;
+    if (!requireAuth(req, res, { write: true })) return;
     const name = new URL(req.url, "http://x").searchParams.get("name") || "image";
     const ext = path.extname(name).toLowerCase();
     if (!MAGIC[ext]) return send(res, 400, { error: "Only jpg, png, webp, gif allowed" });
@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
     await gh.putFile(rel, buf, "Upload image via admin");
     return send(res, 200, { path: rel });
   } catch (e) {
-    return send(res, e.status || 500, { error: e.status === 413 ? "Image too large (max 4 MB)" : e.message });
+    return send(res, e.status || 500, { error: e.status === 413 ? "Image too large (max 4 MB — resize it first)" : e.status ? e.message : "Server error" });
   }
 };
 module.exports.config = { api: { bodyParser: false } };

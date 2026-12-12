@@ -1,8 +1,8 @@
 const $ = (s, c = document) => c.querySelector(s);
-const hdr = (extra = {}) => {
-  const t = sessionStorage.getItem("adm_token");
-  return { "X-Admin": "1", ...(t ? { Authorization: "Bearer " + t } : {}), ...extra };
-};
+// Live mode authenticates with an HttpOnly session cookie (set by /api/login), so there is no
+// token in JS. X-Admin is the CSRF marker the server requires on writes (local server too).
+const hdr = (extra = {}) => ({ "X-Admin": "1", ...extra });
+let baseSha = ""; // GitHub version of content.json we loaded (live mode only)
 const localPreviews = {}; // freshly uploaded images, shown before the live site has redeployed
 
 function h(tag, attrs = {}, ...kids) {
@@ -157,7 +157,7 @@ function build(node, parent, key) {
         try {
           const f = await prepareImage(picked);
           const r = await fetch("/api/upload?name=" + encodeURIComponent(f.name), { method: "POST", headers: hdr({ "Content-Type": "application/octet-stream" }), body: f.blob });
-          if (r.status === 401) { sessionStorage.removeItem("adm_token"); throw new Error("Session expired — reload and log in again"); }
+          if (r.status === 401) throw new Error("Session expired — reload and log in again");
           const j = await r.json();
           if (!r.ok) throw new Error(j.error || r.status);
           localPreviews[j.path] = URL.createObjectURL(f.blob);
@@ -225,15 +225,16 @@ function mount() {
 
 async function save() {
   try {
-    const r = await fetch("/api/content", { method: "POST", headers: hdr({ "Content-Type": "application/json" }), body: JSON.stringify(data) });
-    if (r.status === 401) { sessionStorage.removeItem("adm_token"); throw new Error("Session expired — reload and log in again"); }
-    const j = await r.json();
+    const r = await fetch("/api/content", { method: "POST", headers: hdr({ "Content-Type": "application/json", ...(baseSha ? { "X-Base-Sha": baseSha } : {}) }), body: JSON.stringify(data) });
+    if (r.status === 401) throw new Error("Session expired — copy your edits, then reload and log in again");
+    const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || r.status);
     isLive = j.mode === "github";
+    if (j.sha) baseSha = j.sha;
     dirty = false;
     const s = $("#state"); s.textContent = "Saved ✓"; s.classList.remove("dirty");
     toast(isLive ? "Saved — the live site updates in about a minute" : "Saved");
-    try { $("#preview").contentWindow.location.reload(); } catch {}
+    if (!isLive) try { $("#preview").contentWindow.location.reload(); } catch {}
   } catch (e) { toast("Save failed: " + e.message, true); }
 }
 
@@ -273,10 +274,9 @@ function askLogin(message = "") {
       e.preventDefault();
       err.textContent = "";
       try {
-        const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw.value }) });
+        const r = await fetch("/api/login", { method: "POST", headers: hdr({ "Content-Type": "application/json" }), body: JSON.stringify({ password: pw.value }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { err.textContent = j.error || "Login failed"; pw.select(); return; }
-        sessionStorage.setItem("adm_token", j.token);
         overlay.remove(); resolve();
       } catch { err.textContent = "Could not reach the server"; }
     };
@@ -287,21 +287,27 @@ function askLogin(message = "") {
 
 async function loadContent() {
   const r = await fetch("/api/content", { cache: "no-store", headers: hdr() });
-  if (r.status === 401) { sessionStorage.removeItem("adm_token"); await askLogin(); return loadContent(); }
+  if (r.status === 401) { await askLogin(); return loadContent(); }
   const ct = r.headers.get("content-type") || "";
   if (!ct.includes("json")) throw new Error("This host has no admin backend. Run python3 server.py locally, or deploy on Vercel with the api/ folder.");
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "Error " + r.status);
-  isLive = !!sessionStorage.getItem("adm_token");
+  baseSha = r.headers.get("X-Content-Sha") || "";
+  isLive = !!baseSha;
   return r.json();
 }
 
-$("#logout").onclick = () => { sessionStorage.removeItem("adm_token"); location.reload(); };
+$("#logout").onclick = async () => {
+  if (dirty && !confirm("You have unsaved changes. Log out anyway?")) return;
+  dirty = false;
+  await fetch("/api/logout", { method: "POST", headers: hdr() }).catch(() => {});
+  location.reload();
+};
 
 (async () => {
   try {
     data = await loadContent();
     mount();
-    $("#logout").hidden = !sessionStorage.getItem("adm_token");
+    $("#logout").hidden = !isLive;
     if (innerWidth > 1200) $("#layout").classList.add("show-preview");
   } catch (e) {
     $("#layout").replaceChildren(h("div", { class: "fatal" }, h("h2", {}, "Admin can't start"), h("p", {}, e.message)));
